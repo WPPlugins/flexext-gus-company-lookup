@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: FlexExt Company Lookup for GUS 1.0.4\n"
+"Project-Id-Version: FlexExt Company Lookup for GUS 1.0.7\n"
 "Report-Msgid-Bugs-To: https://flexext.dev/\n"
 "Last-Translator: FlexExt Dev <contact@flexext.dev>\n"
 "Language-Team: Polish <contact@flexext.dev>\n"

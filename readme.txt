@@ -1,10 +1,11 @@
 === FlexExt Company Lookup for GUS ===
 Contributors: flexext
+Donate link: https://flexext.dev/coffee?plugin=flexext-gus-company-lookup
 Tags: nip, gus, b2b, checkout, poland
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +78,10 @@ When an order is placed, the NIP and lookup metadata (`_billing_vat_nip`, `_flex
 4. Plugin settings and API diagnostics page in the WordPress admin dashboard.
 
 == Changelog ==
+
+= 1.0.7 =
+* Added compact Rate 5-Stars & Buy Us a Coffee support bar inside the plugin settings page and Plugins row meta links.
+* Added dedicated Upgrade to PRO (EU VIES & 0% Reverse Charge) comparison tab and banner with WCAG 2.2 AA styling.
 
 = 1.0.6 =
 * Added per-IP rate limiting (15 requests/minute) and a global hourly upstream API quota guard on the public `/wp-json/flexcolo/v1/lookup` REST endpoint with `429 Too Many Requests` and `Retry-After` responses.

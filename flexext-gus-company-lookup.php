@@ -3,7 +3,7 @@
  * Plugin Name: FlexExt Company Lookup for GUS
  * Plugin URI: https://flexext.dev/en-gb/product/auto-gus-mf-vies-checkout-filler-woocommerce
  * Description: Automated Polish NIP lookup, Modulo 11 checksum validation, and company address autofill for checkout forms via the official Ministry of Finance registry (HPOS Ready).
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: FlexExt Dev
  * Author URI: https://flexext.dev
  * Text Domain: flexext-gus-company-lookup
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FLEXCOLO_VERSION', '1.0.6');
+define('FLEXCOLO_VERSION', '1.0.7');
 define('FLEXCOLO_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('FLEXCOLO_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -30,7 +30,7 @@ final class FLEXCOLO_Company_Lookup {
     /**
      * Plugin version
      */
-    const VERSION = '1.0.6';
+    const VERSION = '1.0.7';
 
     /**
      * Maximum entries stored in the bounded NIP lookup cache transient.
@@ -118,6 +118,7 @@ final class FLEXCOLO_Company_Lookup {
             add_action('admin_init', [$this, 'add_privacy_policy_content']);
             add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
             add_filter('plugin_action_links_' . plugin_basename(__FILE__), [$this, 'add_plugin_action_links']);
+            add_filter('plugin_row_meta', [$this, 'add_plugin_row_meta'], 10, 2);
         }
     }
 
@@ -268,8 +269,25 @@ final class FLEXCOLO_Company_Lookup {
         $settings_url = admin_url($parent . '?page=' . self::PAGE_SLUG);
         $action_links = [
             '<a href="' . esc_url($settings_url) . '">' . esc_html(self::txt('Settings', 'Ustawienia')) . '</a>',
+            '<a href="' . esc_url('https://flexext.dev/go/pro/flexext-gus-company-lookup') . '" target="_blank" rel="noopener noreferrer" class="flexcolo-row-pro">' . esc_html(self::txt('Upgrade to PRO', 'Wersja PRO')) . '</a>',
         ];
         return array_merge($action_links, $links);
+    }
+
+    /**
+     * Add Rate 5-Star and Buy Me a Coffee links in the Plugins list row meta.
+     *
+     * @param array  $links Existing row meta links.
+     * @param string $file  Current plugin file basename.
+     * @return array
+     */
+    public function add_plugin_row_meta($links, $file) {
+        if (plugin_basename(__FILE__) !== $file) {
+            return $links;
+        }
+        $links[] = '<a href="' . esc_url('https://wordpress.org/support/plugin/flexext-gus-company-lookup/reviews/#new-post') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('★★★★★ Rate 5 Stars', 'flexext-gus-company-lookup') . '</a>';
+        $links[] = '<a href="' . esc_url('https://flexext.dev/coffee?plugin=flexext-gus-company-lookup') . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Buy Us a Coffee', 'flexext-gus-company-lookup') . '</a>';
+        return $links;
     }
 
     /**
@@ -332,16 +350,47 @@ final class FLEXCOLO_Company_Lookup {
                         <?php echo esc_html(self::txt('Automated Polish NIP Modulo 11 validation and company address autofill in checkout (HPOS Ready).', 'Automatyczna walidacja Modulo 11 numeru NIP i pobieranie danych adresowych firmy w kasie (HPOS Ready).')); ?>
                     </p>
                 </div>
+                <div class="flexcolo-header-actions">
+                    <a href="<?php echo esc_url('https://flexext.dev/go/pro/flexext-gus-company-lookup'); ?>" target="_blank" rel="noopener noreferrer" class="button flexcolo-btn-pro">
+                        <?php echo esc_html(self::txt('Upgrade to PRO (-15%) →', 'Przejdź na PRO (-15%) →')); ?>
+                    </a>
+                </div>
+            </div>
+            <hr class="wp-header-end">
+
+            <?php
+            if ('options-general.php' !== $parent_file) {
+                settings_errors('flexcolo_messages');
+            }
+            ?>
+
+            <div class="flexcolo-support-bar" role="region" aria-label="<?php echo esc_attr__('Rate or support this free plugin', 'flexext-gus-company-lookup'); ?>">
+                <div class="flexcolo-support-copy">
+                    <strong><?php echo esc_html(self::txt('Enjoying FlexExt Company Lookup for GUS?', 'Podoba Ci się FlexExt Company Lookup for GUS?')); ?></strong>
+                    <span><?php echo esc_html(self::txt('A 30-second 5-star review on WordPress.org helps other store owners find this free plugin — or buy us a coffee ($5 / $10) to keep updates free.', 'Krótka 30-sekundowa ocena 5★ na WordPress.org pomaga innym sklepom znaleźć tę wtyczkę — albo postaw nam kawę ($5 / $10), aby wspierać darmowe aktualizacje.')); ?></span>
+                </div>
+                <div class="flexcolo-support-actions">
+                    <a href="<?php echo esc_url('https://wordpress.org/support/plugin/flexext-gus-company-lookup/reviews/#new-post'); ?>" target="_blank" rel="noopener noreferrer" class="button flexcolo-btn-rate">
+                        &#9733;&#9733;&#9733;&#9733;&#9733; <?php echo esc_html(self::txt('Rate 5 Stars', 'Oceń 5★')); ?>
+                    </a>
+                    <a href="<?php echo esc_url('https://flexext.dev/coffee?plugin=flexext-gus-company-lookup'); ?>" target="_blank" rel="noopener noreferrer" class="button flexcolo-btn-coffee">
+                        &#9749; <?php echo esc_html(self::txt('Buy a Coffee ($5 / $10)', 'Postaw kawę ($5 / $10)')); ?>
+                    </a>
+                    <a href="<?php echo esc_url('https://flexext.dev/go/support/flexext-gus-company-lookup'); ?>" target="_blank" rel="noopener noreferrer" class="button flexcolo-btn-help">
+                        <?php echo esc_html(self::txt('Need Help?', 'Pomoc')); ?>
+                    </a>
+                </div>
             </div>
 
-            <?php settings_errors('flexcolo_messages'); ?>
-
-            <nav class="nav-tab-wrapper" style="margin-bottom: 20px;">
+            <nav class="nav-tab-wrapper flexcolo-nav-tabs">
                 <a href="<?php echo esc_url(admin_url($parent_file . '?page=' . self::PAGE_SLUG . '&tab=settings')); ?>" class="nav-tab <?php echo $active_tab === 'settings' ? 'nav-tab-active' : ''; ?>">
                     ⚙️ <?php echo esc_html(self::txt('Checkout & API Settings', 'Ustawienia Kasy i API')); ?>
                 </a>
                 <a href="<?php echo esc_url(admin_url($parent_file . '?page=' . self::PAGE_SLUG . '&tab=diagnostics')); ?>" class="nav-tab <?php echo $active_tab === 'diagnostics' ? 'nav-tab-active' : ''; ?>">
                     🧪 <?php echo esc_html(self::txt('Diagnostics & API Test', 'Diagnostyka i Test API')); ?>
+                </a>
+                <a href="<?php echo esc_url(admin_url($parent_file . '?page=' . self::PAGE_SLUG . '&tab=pro')); ?>" class="nav-tab <?php echo $active_tab === 'pro' ? 'nav-tab-active' : ''; ?>">
+                    🚀 <?php echo esc_html(self::txt('Upgrade to PRO (EU VIES)', 'Wersja PRO (EU VIES)')); ?>
                 </a>
             </nav>
 
@@ -460,7 +509,74 @@ final class FLEXCOLO_Company_Lookup {
                         <pre id="flexcolo-diag-output" class="flexcolo-diag-output"></pre>
                     </div>
                 </div>
+
+            <?php elseif ($active_tab === 'pro'): ?>
+                <div class="flexcolo-admin-card">
+                    <div class="flexcolo-pro-hero">
+                        <div>
+                            <h2><?php echo esc_html(self::txt('Auto-GUS (MF) & EU VIES Checkout Filler PRO', 'Auto-GUS (MF) & EU VIES Checkout Filler PRO')); ?></h2>
+                            <p class="flexcolo-pro-desc">
+                                <?php echo esc_html(self::txt('Upgrade for European Union VIES VAT validation, automatic 0% Reverse Charge tax exemption, Polish White List bank account verification, and bulk order NIP checks.', 'Przejdź na PRO, aby odblokować walidację EU VIES, automatyczne zwolnienie 0% VAT (Reverse Charge), weryfikację rachunków bankowych na Białej Liście MF oraz masową weryfikację zamówień.')); ?>
+                            </p>
+                        </div>
+                        <div class="flexcolo-pro-cta-wrap">
+                            <span class="flexcolo-coupon-pill"><?php echo esc_html(self::txt('Code UPGRADE15 = 15% OFF', 'Kod UPGRADE15 = -15%')); ?></span>
+                            <a href="<?php echo esc_url('https://flexext.dev/go/pro/flexext-gus-company-lookup'); ?>" target="_blank" rel="noopener noreferrer" class="button flexcolo-btn-pro">
+                                <?php echo esc_html(self::txt('Upgrade to PRO ($29) →', 'Przejdź na PRO ($29) →')); ?>
+                            </a>
+                        </div>
+                    </div>
+
+                    <table class="widefat striped flexcolo-pro-table">
+                        <thead>
+                            <tr>
+                                <th><?php echo esc_html(self::txt('Feature', 'Funkcja')); ?></th>
+                                <th class="flexcolo-col-center"><?php echo esc_html(self::txt('Free Edition', 'Wersja Darmowa')); ?></th>
+                                <th class="flexcolo-col-center"><?php echo esc_html(self::txt('PRO Edition', 'Wersja PRO')); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong><?php echo esc_html(self::txt('Polish NIP Modulo 11 validation & MF White List autofill', 'Walidacja NIP Modulo 11 i autouzupełnianie z Białej Listy MF')); ?></strong></td>
+                                <td class="flexcolo-col-center"><?php echo esc_html(self::txt('Included', 'W pakiecie')); ?></td>
+                                <td class="flexcolo-col-center"><?php echo esc_html(self::txt('Included', 'W pakiecie')); ?></td>
+                            </tr>
+                            <tr>
+                                <td><strong><?php echo esc_html(self::txt('EU VIES cross-border VAT ID validation (DE, FR, CZ, NL, IT, ES...)', 'Walidacja numerów VAT UE w systemie VIES (DE, FR, CZ, NL, IT...)')); ?></strong></td>
+                                <td class="flexcolo-col-center">&mdash;</td>
+                                <td class="flexcolo-col-center flexcolo-pro-cell">PRO</td>
+                            </tr>
+                            <tr>
+                                <td><strong><?php echo esc_html(self::txt('Automatic 0% VAT Reverse Charge exemption for verified EU B2B orders', 'Automatyczne zwolnienie 0% VAT (WDT / Reverse Charge) dla firm z UE')); ?></strong></td>
+                                <td class="flexcolo-col-center">&mdash;</td>
+                                <td class="flexcolo-col-center flexcolo-pro-cell">PRO</td>
+                            </tr>
+                            <tr>
+                                <td><strong><?php echo esc_html(self::txt('Bank account whitelist verification & bulk order NIP/VAT audit', 'Weryfikacja numeru konta na Białej Liście i masowy audyt zamówień')); ?></strong></td>
+                                <td class="flexcolo-col-center">&mdash;</td>
+                                <td class="flexcolo-col-center flexcolo-pro-cell">PRO</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             <?php endif; ?>
+
+            <div class="flexcolo-pro-banner">
+                <div class="flexcolo-pro-banner-copy">
+                    <strong><?php echo esc_html(self::txt('Need EU VIES VAT Validation & Automatic 0% Reverse Charge?', 'Potrzebujesz walidacji EU VIES i automatycznego 0% VAT dla firm z UE?')); ?></strong>
+                    <span><?php echo esc_html(self::txt('Upgrade to Auto-GUS & EU VIES PRO ($29) — use free-user code UPGRADE15 for 15% OFF.', 'Przejdź na Auto-GUS & EU VIES PRO ($29) — użyj kodu UPGRADE15, aby otrzymać 15% zniżki.')); ?></span>
+                </div>
+                <a href="<?php echo esc_url('https://flexext.dev/go/pro/flexext-gus-company-lookup'); ?>" target="_blank" rel="noopener noreferrer" class="button flexcolo-btn-pro">
+                    <?php echo esc_html(self::txt('Upgrade to PRO (-15%) →', 'Przejdź na PRO (-15%) →')); ?>
+                </a>
+            </div>
+
+            <div class="flexcolo-ecosystem-bar">
+                <span><strong><?php echo esc_html(self::txt('More Free WordPress Tools by FlexExt:', 'Więcej darmowych wtyczek WordPress od FlexExt:')); ?></strong></span>
+                <a href="<?php echo esc_url('https://flexext.dev/go/more/flexext-gus-company-lookup'); ?>" target="_blank" rel="noopener noreferrer">
+                    <?php echo esc_html(self::txt('AI SEO /llms.txt • WCAG/EAA Guard • Event Tickets QR • P24 Donations →', 'AI SEO /llms.txt • WCAG/EAA Guard • Event Tickets QR • P24 Darowizny →')); ?>
+                </a>
+            </div>
 
         </div>
         <?php

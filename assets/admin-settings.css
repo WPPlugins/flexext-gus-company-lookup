@@ -100,7 +100,8 @@
     padding: 7px 12px;
     font-family: monospace;
     font-size: 14px;
-    width: 240px;
+    width: 320px;
+    max-width: 100%;
 }
 
 .flexcolo-diag-output {
@@ -122,4 +123,197 @@
     color: #0f172a;
     border-left: 4px solid #334155;
     border-radius: 4px;
+}
+
+.flexcolo-nav-tabs {
+    margin-bottom: 20px;
+}
+
+.flexcolo-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.flexcolo-btn-pro.button {
+    background-color: #047857;
+    border-color: #065f46;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 6px 16px;
+    height: auto;
+    line-height: 1.5;
+}
+
+.flexcolo-btn-pro.button:hover,
+.flexcolo-btn-pro.button:focus {
+    background-color: #065f46;
+    border-color: #064e3b;
+    color: #ffffff;
+}
+
+.flexcolo-support-bar {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #b45309;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.flexcolo-support-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    max-width: 560px;
+    font-size: 13px;
+    color: #334155;
+}
+
+.flexcolo-support-copy strong {
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.flexcolo-support-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.flexcolo-btn-rate.button {
+    background-color: #b45309;
+    border-color: #92400e;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.flexcolo-btn-rate.button:hover,
+.flexcolo-btn-rate.button:focus {
+    background-color: #92400e;
+    border-color: #78350f;
+    color: #ffffff;
+}
+
+.flexcolo-btn-coffee.button {
+    background-color: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.flexcolo-btn-coffee.button:hover,
+.flexcolo-btn-coffee.button:focus {
+    background-color: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+}
+
+.flexcolo-btn-help.button {
+    background-color: #ffffff;
+    border-color: #64748b;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.flexcolo-pro-banner {
+    margin-top: 18px;
+    background-color: #ecfdf5;
+    color: #064e3b;
+    border: 1px solid #6ee7b7;
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.flexcolo-pro-banner-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 680px;
+    font-size: 13.5px;
+    color: #065f46;
+}
+
+.flexcolo-pro-banner-copy strong {
+    font-size: 15px;
+    color: #064e3b;
+}
+
+.flexcolo-pro-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.flexcolo-pro-desc {
+    margin: 6px 0 0;
+    color: #334155;
+    max-width: 620px;
+}
+
+.flexcolo-pro-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.flexcolo-coupon-pill {
+    display: inline-block;
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.flexcolo-col-center {
+    text-align: center !important;
+}
+
+.flexcolo-pro-cell {
+    font-weight: 700;
+    color: #047857;
+}
+
+.flexcolo-ecosystem-bar {
+    margin-top: 14px;
+    padding: 10px 16px;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.flexcolo-ecosystem-bar a {
+    color: #1d4ed8;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.flexcolo-ecosystem-bar a:hover {
+    text-decoration: underline;
 }
