@@ -5,7 +5,7 @@ Tags: nip, gus, b2b, checkout, poland
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,9 @@ When an order is placed, the NIP and lookup metadata (`_billing_vat_nip`, `_flex
 4. Plugin settings and API diagnostics page in the WordPress admin dashboard.
 
 == Changelog ==
+
+= 1.0.8 =
+* Added live Year-End countdown (valid until Dec 31, 2026) to the optional UPGRADE15 promo pill, fixed WP admin save notice positioning with wp-header-end, and widened the NIP diagnostic input.
 
 = 1.0.7 =
 * Added compact Rate 5-Stars & Buy Us a Coffee support bar inside the plugin settings page and Plugins row meta links.

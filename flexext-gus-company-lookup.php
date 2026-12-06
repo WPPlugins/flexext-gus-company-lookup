@@ -3,7 +3,7 @@
  * Plugin Name: FlexExt Company Lookup for GUS
  * Plugin URI: https://flexext.dev/en-gb/product/auto-gus-mf-vies-checkout-filler-woocommerce
  * Description: Automated Polish NIP lookup, Modulo 11 checksum validation, and company address autofill for checkout forms via the official Ministry of Finance registry (HPOS Ready).
- * Version: 1.0.7
+ * Version: 1.0.8
  * Author: FlexExt Dev
  * Author URI: https://flexext.dev
  * Text Domain: flexext-gus-company-lookup
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('FLEXCOLO_VERSION', '1.0.7');
+define('FLEXCOLO_VERSION', '1.0.8');
 define('FLEXCOLO_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('FLEXCOLO_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -30,7 +30,7 @@ final class FLEXCOLO_Company_Lookup {
     /**
      * Plugin version
      */
-    const VERSION = '1.0.7';
+    const VERSION = '1.0.8';
 
     /**
      * Maximum entries stored in the bounded NIP lookup cache transient.
@@ -241,6 +241,13 @@ final class FLEXCOLO_Company_Lookup {
             wp_enqueue_script(
                 'flexcolo-admin',
                 $js_url,
+                [],
+                self::VERSION,
+                true
+            );
+            wp_enqueue_script(
+                'flexcolo-admin-countdown',
+                FLEXCOLO_PLUGIN_URL . 'assets/admin-countdown.js',
                 [],
                 self::VERSION,
                 true
@@ -520,7 +527,7 @@ final class FLEXCOLO_Company_Lookup {
                             </p>
                         </div>
                         <div class="flexcolo-pro-cta-wrap">
-                            <span class="flexcolo-coupon-pill"><?php echo esc_html(self::txt('Code UPGRADE15 = 15% OFF', 'Kod UPGRADE15 = -15%')); ?></span>
+                            <span class="flexcolo-coupon-pill" data-flx-deadline="2026-12-31T23:59:59Z">&#9203; <?php echo esc_html(self::txt('Code UPGRADE15 = 15% OFF · Valid until Dec 31, 2026 · ', 'Kod UPGRADE15 = -15% · Ważny do 31.12.2026 · ')); ?><span class="flx-cd-timer" style="font-variant-numeric:tabular-nums;"></span></span>
                             <a href="<?php echo esc_url('https://flexext.dev/go/pro/flexext-gus-company-lookup'); ?>" target="_blank" rel="noopener noreferrer" class="button flexcolo-btn-pro">
                                 <?php echo esc_html(self::txt('Upgrade to PRO ($29) →', 'Przejdź na PRO ($29) →')); ?>
                             </a>
@@ -564,7 +571,7 @@ final class FLEXCOLO_Company_Lookup {
             <div class="flexcolo-pro-banner">
                 <div class="flexcolo-pro-banner-copy">
                     <strong><?php echo esc_html(self::txt('Need EU VIES VAT Validation & Automatic 0% Reverse Charge?', 'Potrzebujesz walidacji EU VIES i automatycznego 0% VAT dla firm z UE?')); ?></strong>
-                    <span><?php echo esc_html(self::txt('Upgrade to Auto-GUS & EU VIES PRO ($29) — use free-user code UPGRADE15 for 15% OFF.', 'Przejdź na Auto-GUS & EU VIES PRO ($29) — użyj kodu UPGRADE15, aby otrzymać 15% zniżki.')); ?></span>
+                    <span><?php echo esc_html(self::txt('Upgrade to Auto-GUS & EU VIES PRO ($29) — Year-End code UPGRADE15 = 15% OFF (valid until Dec 31, 2026).', 'Przejdź na Auto-GUS & EU VIES PRO ($29) — kod UPGRADE15 daje -15% (ważny tylko do 31.12.2026).')); ?> <strong class="flexcolo-coupon-pill" data-flx-deadline="2026-12-31T23:59:59Z">&#9203; <span class="flx-cd-timer" style="font-variant-numeric:tabular-nums;"></span></strong></span>
                 </div>
                 <a href="<?php echo esc_url('https://flexext.dev/go/pro/flexext-gus-company-lookup'); ?>" target="_blank" rel="noopener noreferrer" class="button flexcolo-btn-pro">
                     <?php echo esc_html(self::txt('Upgrade to PRO (-15%) →', 'Przejdź na PRO (-15%) →')); ?>
